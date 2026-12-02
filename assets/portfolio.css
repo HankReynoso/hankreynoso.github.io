@@ -51,8 +51,7 @@ nav ul a { display: inline-block; padding: 12px 0; text-decoration: none; }
 .gains .body { color: var(--gains-text); }
 .gains .links a { color: #FFFFFF; }
 .gains .links a:hover { color: var(--gains-mint); }
-.app-icon { flex: 0 0 200px; height: 200px; margin: 0 auto; border-radius: 44px; background: #F2F6F3; display: grid; place-items: center; }
-.app-icon img { width: 128px; height: 128px; }
+.phone { flex: 0 0 230px; width: 230px; height: auto; margin: 0 auto; filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.35)); }
 
 .shot { width: 100%; height: auto; border-radius: 12px; border: 1px solid #D5DAE1; display: block; }
 .status-good { color: var(--good); }
