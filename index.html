@@ -4,135 +4,98 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hank Reynoso · Software Engineer</title>
-  <meta name="description" content="Hank Reynoso: computer science student building iOS apps and machine learning tools. Open to entry-level software engineering roles.">
+  <meta name="description" content="Hank Reynoso: computer science student at George Washington University. Solving people's problems and chasing my own curiosity, from an App Store app to reinforcement learning research.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/portfolio.css">
   <link rel="icon" href="/assets/ring.svg" type="image/svg+xml">
 </head>
 <body>
   <div class="wrap">
-    <nav>
+    <nav aria-label="Main">
       <a class="name" href="/">Hank Reynoso</a>
       <ul>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
         <li><a href="https://github.com/HankReynoso">GitHub</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="mailto:hankrey@icloud.com">Email</a></li>
       </ul>
     </nav>
 
-    <header class="hero">
-      <div class="status">Open to entry-level software engineering roles</div>
-      <h1>I build apps people use and <em>models that learn.</em></h1>
-      <p>I'm a computer science student at George Washington University, on an accelerated track to a master's in computer science with a focus in machine learning. I've shipped an iPhone and Apple Watch app to the App Store and build data and ML projects in Python.</p>
-      <div class="links">
-        <a class="btn primary" href="#projects">See my work</a>
-        <a class="btn" href="https://github.com/HankReynoso">GitHub</a>
-        <a class="btn" href="mailto:hankrey@icloud.com">Email me</a>
-      </div>
-    </header>
+    <main id="work" class="grid">
 
-    <section id="projects">
-      <h2>Projects</h2>
-      <div class="projects">
-
-        <article class="project featured">
-          <header>
-            <div class="title"><img class="ring" src="/assets/ring.svg" alt=""><h3>Gains</h3></div>
-            <a class="tag" href="https://apps.apple.com/us/app/gains-earn-your-fun-money/id6823886383">Live on the App Store</a>
-          </header>
-          <p>An iPhone and Apple Watch app where your workouts earn you permission to spend your own fun money. Set a weekly exercise goal and what meeting it is worth, and every workout unlocks part of it.</p>
-          <ul>
-            <li>About 9,200 lines of Swift, with the pay, streak and badge rules in a standalone package covered by 128 unit tests.</li>
-            <li>Friends feature on CloudKit with private invite codes and no server; it shares streaks and badges, never money.</li>
-            <li>Apple Health sync, a subscription, widgets, Watch complications and Siri Shortcuts, built with Xcode Cloud CI.</li>
-          </ul>
-          <div class="stack"><span>Swift</span><span>SwiftUI</span><span>SwiftData</span><span>CloudKit</span><span>HealthKit</span><span>StoreKit</span><span>WidgetKit</span><span>watchOS</span></div>
-          <div class="more"><a href="https://apps.apple.com/us/app/gains-earn-your-fun-money/id6823886383">App Store</a><a href="/gains/">App page</a><a href="/gains/privacy/">Privacy</a></div>
-        </article>
-
-        <article class="project">
-          <header><h3>Subti</h3><span class="tag">In progress</span></header>
-          <p>An iPhone app for short vertical videos with Spanish and English captions. It writes captions word by word as you speak, adds a translated line, and exports a 9:16 video ready for TikTok, Reels and Shorts, all on the device.</p>
-          <ul>
-            <li>About 4,500 lines of Swift, with caption timing, translation splitting and export planning kept pure and covered by 131 unit tests.</li>
-            <li>On-device speech recognition and translation with Apple's SpeechAnalyzer and Translation frameworks; no server, and nothing leaves the phone.</li>
-            <li>Custom AVFoundation compositor that burns animated captions into the video, a StoreKit 2 Pro upgrade, and layouts for the foldable iPhone.</li>
-          </ul>
-          <div class="stack"><span>Swift</span><span>SwiftUI</span><span>SwiftData</span><span>AVFoundation</span><span>Speech</span><span>Translation</span><span>StoreKit</span><span>Core Image</span></div>
-          <div class="more"><a href="/subti/">App page</a><a href="/subti/privacy/">Privacy</a></div>
-        </article>
-
-        <article class="project">
-          <header><h3>F1 Strategy Predictor</h3><span class="tag">In progress</span></header>
-          <p>Predicts which pit-stop strategy each Formula 1 driver will run, from historical races, practice running and live race data.</p>
-          <ul>
-            <li>Backtesting CLI scores predictions across the full 2022–2025 era.</li>
-            <li>Offline cache mode cut full re-runs from about 10 hours to 5 minutes.</li>
-          </ul>
-          <div class="stack"><span>Python</span><span>FastF1</span><span>pytest</span><span>uv</span></div>
-          <div class="more"><a href="https://github.com/HankReynoso/F1-Strategy-Predictor">Code</a></div>
-        </article>
-
-        <article class="project">
-          <header><h3>Price Tracker</h3></header>
-          <p>A web app that tracks the prices of things you want to buy across many stores and shows when they drop.</p>
-          <ul>
-            <li>Shows each store's cheapest new price, with price history and target prices.</li>
-            <li>Opt-in daily checks; 29 unit tests and 44 headless-browser tests.</li>
-          </ul>
-          <div class="stack"><span>Python</span><span>JavaScript</span><span>HTML/CSS</span><span>SerpApi</span></div>
-          <div class="more"><a href="/price-tracker/">Try the demo</a><a href="https://github.com/HankReynoso/Price-Tracker">Code</a></div>
-        </article>
-
-        <article class="project">
-          <header><h3>Blackjack RL Agent</h3></header>
-          <p>Can machine learning rediscover, or beat, blackjack basic strategy? A reinforcement learning agent built from scratch to find out.</p>
-          <ul>
-            <li>Moved from Q-learning to Monte Carlo methods on a custom game engine.</li>
-            <li>Parallel multi-worker simulation at large scale on Apple Silicon.</li>
-          </ul>
-          <div class="stack"><span>Python</span><span>Reinforcement learning</span><span>Multiprocessing</span></div>
-          <div class="more"><a href="https://github.com/HankReynoso/BlackJackVerification">Code</a></div>
-        </article>
-
-      </div>
-    </section>
-
-    <section id="about">
-      <h2>About</h2>
-      <div class="grid2">
-        <div class="edu">
-          <h3>The George Washington University</h3>
-          <p>Washington, DC</p>
-          <h3>B.A. in Computer Science</h3>
-          <p>Minors in Statistics and Physics · Expected May 2027</p>
-          <h3>M.S. in Computer Science</h3>
-          <p>Focus in machine learning · Accelerated 4+1 program</p>
-          <h3>Relevant coursework</h3>
-          <p>Machine learning, neural networks and deep learning, big data and analytics, database systems, algorithms, data structures, software engineering, software design for handheld devices, computer systems, linear algebra, mathematical statistics, Bayesian statistics</p>
+      <header class="tile hero full">
+        <div class="copy">
+          <p class="mono">CS · George Washington University · Arlington, VA</p>
+          <h1>Solving people's problems. <span>Chasing my own curiosity.</span></h1>
+          <div class="cta">
+            <a class="pill" href="mailto:hankrey@icloud.com">Email me</a>
+            <span>Open to entry-level SWE and AI roles · English and Spanish</span>
+          </div>
         </div>
-        <dl class="skills">
-          <dt>Languages</dt><dd>Python, Swift, Java, R, JavaScript, HTML/CSS, SQL</dd>
-          <dt>iOS</dt><dd>SwiftUI, SwiftData, HealthKit, CloudKit, StoreKit, WidgetKit, App Intents, watchOS, AVFoundation, Speech, Translation</dd>
-          <dt>ML and data</dt><dd>Reinforcement learning, backtesting, statistical modeling, pandas, Jupyter</dd>
-          <dt>Tools</dt><dd>Git, pytest, unittest, Xcode, Xcode Cloud, XcodeGen, GitHub Pages</dd>
-        </dl>
-      </div>
-    </section>
+        <!-- Headshot: add assets/hank.jpg, then uncomment.
+        <img class="photo" src="/assets/hank.jpg" alt="Hank Reynoso">
+        -->
+      </header>
 
-    <section id="contact" class="contact">
-      <h2>Contact</h2>
-      <p>I'm looking for entry-level software engineering and AI roles, remote or in the Washington, DC area. The best way to reach me is email.</p>
-      <div class="links">
-        <a class="btn primary" href="mailto:hankrey@icloud.com">hankrey@icloud.com</a>
-        <a class="btn" href="https://github.com/HankReynoso">github.com/HankReynoso</a>
-      </div>
-    </section>
+      <article class="tile gains wide">
+        <div class="copy">
+          <p class="mono">● Live on the App Store</p>
+          <h2>Gains</h2>
+          <p class="body">Workouts unlock your own fun money. iPhone and Apple Watch, 9,200 lines of Swift, 128 tests on the money rules, Friends on CloudKit with no server.</p>
+          <div class="links">
+            <a href="https://apps.apple.com/us/app/gains-earn-your-fun-money/id6823886383">App Store ↗</a>
+            <a href="/gains/">App page</a>
+          </div>
+        </div>
+        <img class="phone" src="/assets/gains.webp" width="618" height="1344" alt="Gains on iPhone: 108 of 400 points this week, $40.50 earned, and an effort percentile of 27%.">
+      </article>
 
-    <footer>© 2026 Hank Reynoso</footer>
+      <article class="tile third">
+        <p class="mono">Research · Blackjack RL and card counting</p>
+        <p class="big accent">358/360</p>
+        <p class="body">decisions matched the exact optimal strategy after 1 billion simulated hands.</p>
+        <p class="body">Then it learned to count cards from 20 billion hands, and a 10,000-player bankroll simulation cut the risk of going broke from 62% to under 1%.</p>
+        <div class="links"><a href="https://github.com/HankReynoso/BlackJackVerification">Code ↗</a></div>
+      </article>
+
+      <article class="tile third">
+        <p class="mono status-good">● Demo online</p>
+        <h2>Price Tracker</h2>
+        <a href="/price-tracker/"><img class="shot" src="/assets/price-tracker.jpg" width="1000" height="843" alt="Price Tracker showing Sony headphones at $290.99, the lowest of six stores, under a $299 target price."></a>
+        <p class="body">Cheapest new price per store, with history and target prices. 73 automated tests.</p>
+        <div class="links"><a href="/price-tracker/">Try it ↗</a><a href="https://github.com/HankReynoso/Price-Tracker">Code</a></div>
+      </article>
+
+      <article class="tile third">
+        <p class="mono">In progress · F1 Strategy Predictor</p>
+        <p class="big">80 races</p>
+        <p class="body">scored across 2022–2025. Real F1 timing data is patchy and changes source by season, so I had to model how teams actually decide.</p>
+        <p class="body">It simulates each pit strategy from the weekend's practice tire wear, weights it by what teams have historically chosen, and falls back to circuit history when practice data is missing.</p>
+        <div class="links"><a href="https://github.com/HankReynoso/F1-Strategy-Predictor">Code ↗</a></div>
+      </article>
+
+      <section class="tile third" aria-label="Education and skills">
+        <div>
+          <p class="mono">Education</p>
+          <p style="font-weight: 700; font-size: 19px; margin: 8px 0 6px">The George Washington University</p>
+          <p class="body">B.A. CS, minors in Statistics and Physics · May 2027<br>M.S. CS, focus in machine learning · 4+1</p>
+        </div>
+        <div>
+          <p class="mono">Tools I reach for</p>
+          <p style="margin-top: 8px; line-height: 1.7">Python · Swift · Java · R · JavaScript · SQL · SwiftUI · CloudKit · NumPy · Numba · Git · Linux · pytest</p>
+        </div>
+      </section>
+
+      <footer class="tile contact full">
+        <p class="ask">Have a problem worth solving?</p>
+        <div>
+          <a class="email" href="mailto:hankrey@icloud.com">hankrey@icloud.com</a>
+          <p class="small">© 2026 Hank Reynoso · <a href="https://github.com/HankReynoso">GitHub</a></p>
+        </div>
+      </footer>
+
+    </main>
   </div>
 </body>
 </html>
