@@ -4,7 +4,7 @@
 // Source: https://github.com/HankReynoso/Price-Tracker
 (() => {
   const STORES = ["Amazon", "Walmart", "Best Buy", "Target", "eBay", "B&H Photo", "Newegg", "Costco"];
-  const KEY_PRODUCTS = "pt-demo-products-v2"; // v2: starter products with pictures and sale prices
+  const KEY_PRODUCTS = "pt-demo-products-v3"; // v3: every starter product has a picture
   const KEY_SETTINGS = "pt-demo-settings";
   const MAX_HISTORY = 200;
   const DAY = 86400000;
@@ -51,13 +51,17 @@
   const KNOWN_PRICES = {
     "nintendo switch 2": 470,
     "iphone duo": 1950,
-    "sony wh-1000xm5": 330,
-    "apple airpods pro 2": 220,
+    "playstation 5": 500,
+    "nintendo switch": 300,
   };
-  // Official product pictures (Google Shopping catalog images) for starter products, as the live app shows.
+  // Product pictures for the starter products: Google Shopping catalog images, as the live app shows,
+  // and public-domain photos from Wikimedia Commons (PlayStation 5: CC0 by Howardcorn33;
+  // Nintendo Switch: public domain by Evan-Amos / Vanamo Media).
   const KNOWN_IMAGES = {
     "nintendo switch 2": "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcScgVJJbQdEN61RcHlZDbIkiHKgVWLEH9O5h33WhhPoEOz1NSadla1bfea96AhpaO_6xAHTkBQT0fQCOhf8Vb1a-IDd3RXb1ODCtSp-AZxB4eijfLpqaxyE1t-L",
     "iphone duo": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcTjibeKbCTyYC9OXrhibICrogWC8yij_-z5fSvaehK3KN2aysskiLQDKx32V0c5OsG04CeQq8Y_AIDQJiBXT5BG_LYWs5waYSLQarkcTOg",
+    "playstation 5": "https://commons.wikimedia.org/wiki/Special:FilePath/Black_and_white_Playstation_5_base_edition_with_controller.png?width=480",
+    "nintendo switch": "https://commons.wikimedia.org/wiki/Special:FilePath/Nintendo-Switch-Console-Docked-wJoyConRB.jpg?width=480",
   };
 
   function demoSearch(query, day) {
@@ -227,8 +231,8 @@
     const items = [
       ["Nintendo Switch 2", 429],
       ["iPhone Duo", null],
-      ["Sony WH-1000XM5", 299],
-      ["Apple AirPods Pro 2", 199],
+      ["PlayStation 5", 449],
+      ["Nintendo Switch", null],
     ].map(([name, target]) => {
       const p = blank(name, null, now - 21 * DAY);
       for (let d = 21; d >= 0; d -= 3) apply(p, now - d * DAY - (d ? 3600000 : 0));
